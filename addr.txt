@@ -1,0 +1,32 @@
+ml_endpoint = 'http://10.0.4.233:8000/address/'
+
+                        org_response = requests.post(ml_endpoint, json={'attr_name': attribute_type,
+                                                                         'paraList_ML': paragraphsList_ML})
+                        org_ml_dict = org_response.json()
+
+                        print("org_response::", org_ml_dict, "type(org_response)::", type(org_ml_dict))
+                        print("org_ml_dict::", org_ml_dict, "type(org_ml_dict)::", type(org_ml_dict))
+                        ml_recommendation = org_ml_dict.get("ml_list", ["ml Something went wrong"])
+                        user_recommendation = org_ml_dict.get("user_list", ["user Something went wrong"])
+                        print('ml_recommendation Organization :: ', ml_recommendation)
+                        print('user_recommendation Organization :: ', user_recommendation)
+
+
+
+
+spacy   	pydantic==1.10.12
+llama_index 0.12.24	pydantic>=2.8.0
+
+
+
+
+
+
+openai 1.35.7 | required >= 1.40.0
+typing-extensions 4.7.1 | required >=4.11
+
+
+
+pip install --upgrade llama-index spacy pydantic
+
+
